@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark");try{var hkSkin=localStorage.getItem("hk_skin");if(hkSkin==="terminal"||hkSkin==="retro"||hkSkin==="vice")document.documentElement.setAttribute("data-skin",hkSkin);if(hkSkin==="vice")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="api-base" content="https://api.hackathon.kz">
+<title>Хакатоны Казахстана 2026: календарь всех IT-событий · hackathon.kz</title>
+<meta name="description" content="Все хакатоны Казахстана в одном календаре: Астана, Алматы, Шымкент и онлайн. Дедлайны регистрации, призовые фонды, поиск команды, стажировки и стартапы.">
+<meta name="keywords" content="хакатон, хакатоны, хакатон Казахстан, хакатоны Казахстана 2026, ближайшие хакатоны, календарь хакатонов, хакатон Астана, хакатон Алматы, хакатон Шымкент, онлайн хакатон, хакатон для студентов, первый хакатон, AI хакатон, финтех хакатон, CTF Казахстан, IT события Казахстан, IT митап Казахстан, найти команду на хакатон, hackathon Kazakhstan, hackathon Almaty">
+<link rel="canonical" href="https://hackathon.kz/">
+<meta name="robots" content="index, follow">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hackathon.kz">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="hackathon.kz: все хакатоны Казахстана в одном месте">
+<meta property="og:description" content="Хакатоны, IT-конкурсы и митапы по всему Казахстану. Дедлайны, призовые фонды и поиск команды.">
+<meta property="og:url" content="https://hackathon.kz/">
+<meta property="og:image" content="https://hackathon.kz/assets/img/hero-gods-pixel.png?v=30">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hackathon.kz: все хакатоны Казахстана в одном месте">
+<meta name="twitter:description" content="Хакатоны, IT-конкурсы и митапы по всему Казахстану. Дедлайны и поиск команды.">
+<meta name="twitter:image" content="https://hackathon.kz/assets/img/hero-gods-pixel.png?v=30">
+<!-- Структурированные данные для Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "hackathon.kz",
+      "url": "https://hackathon.kz/",
+      "logo": "https://hackathon.kz/assets/img/brand/tg-avatar-accent.png?v=30",
+      "sameAs": ["https://t.me/hackathon_kz"]
+    },
+    {
+      "@type": "WebSite",
+      "name": "hackathon.kz",
+      "url": "https://hackathon.kz/",
+      "inLanguage": "ru",
+      "description": "Календарь хакатонов и IT-событий Казахстана"
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png?v=30">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=30">
+<link rel="apple-touch-icon" href="assets/img/favicon.png?v=30">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=93">
+<link rel="stylesheet" href="assets/css/skins.css?v=3">
+<style>
+/* ---------- Главная: собственные стили, общие классы не меняют ---------- */
+.home-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(36px,7vw,88px) 0 clamp(20px,3vw,36px)}
+.home-hero h1{transform-origin:center}
+/* заставка заголовка: буква прозрачная, поверх только цвет фона; размеры строк не меняются */
+.home-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.home-cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px}
+.home-cta svg{flex:none}
+
+.home-sec{padding:clamp(24px,3.4vw,44px) 0}
+.home-sec .sec-head{margin-bottom:22px;flex-wrap:nowrap;align-items:flex-end;gap:16px}
+.home-sec h2{font-size:clamp(30px,3.6vw,46px);margin-top:6px}
+.home-sec .seelink{white-space:nowrap;padding-bottom:6px}
+
+/* цифры каталога */
+.home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.home-stats > div{border:1px solid var(--edge);background:var(--surface);border-radius:var(--radius);padding:18px 22px}
+.home-stats .n{font-family:var(--display);font-weight:600;font-size:clamp(34px,3.6vw,46px);line-height:1;letter-spacing:.03em;color:var(--paper)}
+.home-stats .l{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.1;letter-spacing:.04em;color:var(--accent);margin-top:6px}
+
+/* категории: отдельные скруглённые плитки вместо таблицы */
+.home-sec .browse{gap:12px;background:none;border:0;border-radius:0;overflow:visible}
+.home-sec .browse + .browse{margin-top:12px}
+.home-sec .browse a{border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);padding:20px 22px;transition:border-color .2s,background .2s}
+.home-sec .browse a:hover{border-color:var(--edge-2);background:var(--surface-2)}
+.home-sec .browse .k{font-size:16px}
+.home-sec .browse .v{font-family:var(--body);font-size:13.5px;letter-spacing:0;margin-top:6px}
+
+/* карта: подпись слева, карта справа */
+.home-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(20px,3.4vw,44px);align-items:center}
+.home-map .kzmap{border-radius:var(--radius)}
+.kzsvg .nb.kg{fill:rgba(0,194,209,.13);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 4}
+.kzsvg .kgsoon{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;fill:var(--accent)}
+.home-map .kzhint{font-family:var(--body);font-size:14.5px;line-height:1.6;color:var(--smoke);margin:14px 0 0;max-width:36ch}
+.kzcredit{position:absolute;right:12px;bottom:8px;z-index:3;font-size:10.5px;color:var(--dim,#6b6b69)}
+.kzcredit a{color:inherit}
+.home-cities{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.home-cities a{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--edge);border-radius:999px;padding:7px 13px;font-size:13.5px;text-decoration:none;background:var(--surface);transition:border-color .2s}
+.home-cities a:hover{border-color:var(--accent)}
+.home-cities small{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.home-map .seelink{display:inline-block;margin-top:18px}
+
+/* две карточки: Telegram и организаторам */
+.home-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--edge);background:var(--ink-2);border-radius:24px;padding:clamp(24px,3vw,36px)}
+.home-card .num{font-family:var(--display);font-weight:600;font-size:24px;line-height:1;letter-spacing:.06em;color:var(--accent)}
+.home-card h3{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.1vw,40px);letter-spacing:.02em;line-height:1.05;margin:12px 0 0}
+.home-card p{color:var(--smoke);line-height:1.65;font-size:15px;margin:12px 0 0;max-width:48ch}
+.home-card .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.home-card .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14.5px}
+.home-note{margin:16px 0 0;font-size:14.5px;color:var(--smoke);text-align:center}
+.home-note a{color:var(--accent);text-decoration:none}
+.home-note a:hover{text-decoration:underline}
+
+/* вопросы: заголовок слева, ответы справа */
+.home-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3.4vw,44px);align-items:start}
+.home-faq .faq{max-width:none;gap:10px}
+.home-faq .faq details{border-radius:var(--radius-sm)}
+
+/* баннер хакатона, который проводим мы: пока идёт регистрация */
+.promo-card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;
+  border:1px solid var(--accent);border-radius:24px;background:var(--ink-2);padding:clamp(16px,2.4vw,26px);
+  box-shadow:0 0 0 1px var(--accent),0 18px 60px -28px var(--accent)}
+.promo-img{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--ink)}
+.promo-img img{width:100%;height:100%;object-fit:cover;display:block}
+.promo-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:#050505;background:var(--accent);border-radius:999px;padding:5px 11px;font-weight:600}
+.promo-card h2{margin:14px 0 0;font-size:clamp(28px,3.4vw,44px)}
+.promo-card p{color:var(--smoke);line-height:1.6;font-size:15px;margin:10px 0 0;max-width:60ch}
+.promo-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14.5px;color:var(--paper)}
+.promo-meta b{font-family:var(--display);font-weight:600;font-size:22px;color:var(--accent);margin-right:6px;letter-spacing:.04em}
+.promo-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.promo-card.noimg{grid-template-columns:1fr}
+/* несколько наших хакатонов: равные плитки, по 2–3 в ряд */
+.promo-grid{display:grid;gap:clamp(14px,2vw,22px)}
+.promo-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.promo-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.promo-grid.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.promo-grid .promo-card{grid-template-columns:1fr;align-items:stretch;align-content:start;height:100%;box-sizing:border-box}
+.promo-grid .promo-body{display:flex;flex-direction:column;height:100%}
+.promo-grid .promo-head{display:flex;gap:14px;align-items:center}
+.promo-grid .promo-head .promo-img{width:72px;flex:none;border-radius:12px}
+.promo-grid .promo-card h2{font-size:clamp(22px,2vw,28px);margin-top:12px}
+.promo-grid .promo-card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.promo-grid .promo-card{display:flex;flex-direction:column}
+.promo-grid .promo-body{flex:1 1 auto;height:auto}
+.promo-grid .promo-acts{margin-top:auto;padding-top:20px}
+.promo-grid .promo-acts{flex-wrap:nowrap}
+.promo-grid .promo-acts .btn{flex:1 1 auto;justify-content:center;text-align:center;padding-left:16px;padding-right:16px;white-space:nowrap;min-width:0}
+.introbar{display:flex;justify-content:flex-end;margin-top:14px;margin-bottom:-6px}
+.introchip{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--body);color:var(--smoke);background:none;
+  border:1px solid var(--edge);border-radius:999px;padding:6px 12px;cursor:pointer;transition:.15s}
+.introchip:hover{color:var(--paper);border-color:var(--edge-2)}
+.introchip span[aria-hidden]{font-size:9px}
+@media (max-width:980px){.promo-grid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.promo-card{grid-template-columns:1fr}.promo-img{max-width:260px}
+  .promo-grid.n2,.promo-grid.n3{grid-template-columns:1fr}}
+
+@media (max-width:900px){
+  .home-map,.home-faq{grid-template-columns:1fr}
+  .home-duo{grid-template-columns:1fr}
+  .home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .home-hero{padding:28px 0 8px}
+  .home-cta{margin-top:20px;gap:10px}
+  .home-cta .btn{padding:12px 22px;font-size:14.5px;white-space:nowrap}
+  .home-sec .sec-head{margin-bottom:16px}
+  .home-stats > div{padding:14px 16px}
+  .home-sec .browse{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-sec .browse a{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="logo-box"><img class="logo" src="assets/img/brand/tg-avatar-accent.png?v=30" alt="" width="42" height="42"></span>
+      <span>hackathon<em>.kz</em></span>
+    </a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="navlinks">
+      <a href="/events" data-i18n="nav.events">События</a>
+      <a href="/internships" data-i18n="nav.opps" data-match="/internships /internship /startups /startup">Возможности</a>
+      <a href="/people" data-i18n="nav.people">Участники</a>
+      <a href="/organizers" data-i18n="nav.orgs">Организаторам</a>
+      <a href="/about" data-i18n="nav.about">О проекте</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<!-- Подписки по почте на главной больше нет: согласие на рассылку теперь
+     галочкой при регистрации, главный канал анонсов: Telegram-бот. -->
+<!-- слоган показывает интро, на странице он остаётся только для поиска и экранных чтецов -->
+<h1 id="heroTitle" class="sr-only" data-i18n="hero.title">Все хакатоны Казахстана <em>в одном месте</em></h1>
+
+<!-- ============ ХАКАТОН У НАС: баннер, пока идёт регистрация ============ -->
+<div class="wrap introbar"><button class="introchip" type="button" id="introReplay">
+  <span aria-hidden="true">▶</span> <span data-i18n="flow.replay">Смотреть интро</span></button></div>
+<section class="home-sec" id="promoSec" hidden>
+  <div class="wrap" id="promo"></div>
+</section>
+
+<!-- ============ ИНТРО: путь участника узлами, линии рисуются при появлении ============ -->
+<section class="home-sec flowsec" id="flow" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="flow.title">Как это работает</h2>
+        <p class="lead flowlead" data-i18n="flow.lead">.</p>
+      </div>
+    </div>
+    <div class="flow" id="flowMap">
+      <svg class="flow-lines" aria-hidden="true"></svg>
+      <a class="fnode c1" data-n="1" style="--x:0.0%;--y:0px" href="/events">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="11" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="12" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="12" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="4" width="1" height="1" fill="#fff" opacity=".85"/><rect x="14" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1" opacity=".5"/><rect x="12" y="8" width="1" height="1" opacity=".5"/><rect x="13" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1" opacity=".5"/><rect x="11" y="9" width="1" height="1" opacity=".5"/><rect x="12" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1" opacity=".5"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1" opacity=".5"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n1">.</b><small data-i18n="flow.s1">.</small>
+      </a>
+      <a class="fnode c2" data-n="2" style="--x:12.75%;--y:220px" href="/people">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1" fill="#fff" opacity=".85"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1" fill="#fff" opacity=".85"/><rect x="15" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1" fill="#fff" opacity=".85"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1" fill="#fff" opacity=".85"/><rect x="15" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1" opacity=".5"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1" opacity=".5"/><rect x="10" y="13" width="1" height="1" opacity=".5"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1" opacity=".5"/></svg></span>
+        <b data-i18n="flow.n2">.</b><small data-i18n="flow.s2">.</small>
+      </a>
+      <a class="fnode c3" data-n="3" style="--x:25.5%;--y:0px" href="/registration">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1" opacity=".5"/><rect x="3" y="14" width="1" height="1" opacity=".5"/><rect x="4" y="14" width="1" height="1" opacity=".5"/><rect x="5" y="14" width="1" height="1" opacity=".5"/><rect x="6" y="14" width="1" height="1" opacity=".5"/><rect x="7" y="14" width="1" height="1" opacity=".5"/><rect x="8" y="14" width="1" height="1" opacity=".5"/><rect x="9" y="14" width="1" height="1" opacity=".5"/><rect x="10" y="14" width="1" height="1" opacity=".5"/><rect x="11" y="14" width="1" height="1" opacity=".5"/><rect x="12" y="14" width="1" height="1" opacity=".5"/><rect x="13" y="14" width="1" height="1" opacity=".5"/><rect x="14" y="14" width="1" height="1"/><rect x="1" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n3">.</b><small data-i18n="flow.s3">.</small>
+      </a>
+      <a class="fnode c4" data-n="4" style="--x:38.25%;--y:220px" href="/github">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="15" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="1" y="13" width="1" height="1" opacity=".5"/><rect x="2" y="13" width="1" height="1" opacity=".5"/><rect x="3" y="13" width="1" height="1" opacity=".5"/><rect x="4" y="13" width="1" height="1" opacity=".5"/><rect x="5" y="13" width="1" height="1" opacity=".5"/><rect x="6" y="13" width="1" height="1" opacity=".5"/><rect x="7" y="13" width="1" height="1" opacity=".5"/><rect x="8" y="13" width="1" height="1" opacity=".5"/><rect x="9" y="13" width="1" height="1" opacity=".5"/><rect x="10" y="13" width="1" height="1" opacity=".5"/><rect x="11" y="13" width="1" height="1" opacity=".5"/><rect x="12" y="13" width="1" height="1" opacity=".5"/><rect x="13" y="13" width="1" height="1" opacity=".5"/><rect x="14" y="13" width="1" height="1" opacity=".5"/><rect x="15" y="13" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n4">.</b><small data-i18n="flow.s4">.</small>
+      </a>
+      <div class="fnode c5" data-n="5" style="--x:51.0%;--y:0px">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1" fill="#fff" opacity=".85"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1" fill="#fff" opacity=".85"/><rect x="14" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1" fill="#fff" opacity=".85"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1" opacity=".5"/><rect x="8" y="9" width="1" height="1" opacity=".5"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1" fill="#fff" opacity=".85"/><rect x="14" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1" fill="#fff" opacity=".85"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1" opacity=".5"/><rect x="7" y="10" width="1" height="1" opacity=".5"/><rect x="8" y="10" width="1" height="1" opacity=".5"/><rect x="9" y="10" width="1" height="1" opacity=".5"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1" fill="#fff" opacity=".85"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1" opacity=".5"/><rect x="6" y="11" width="1" height="1" opacity=".5"/><rect x="7" y="11" width="1" height="1" opacity=".5"/><rect x="8" y="11" width="1" height="1" opacity=".5"/><rect x="9" y="11" width="1" height="1" opacity=".5"/><rect x="10" y="11" width="1" height="1" opacity=".5"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1" opacity=".5"/><rect x="7" y="12" width="1" height="1" opacity=".5"/><rect x="8" y="12" width="1" height="1" opacity=".5"/><rect x="9" y="12" width="1" height="1" opacity=".5"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1" opacity=".5"/><rect x="8" y="13" width="1" height="1" opacity=".5"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n5">.</b><small data-i18n="flow.s5">.</small>
+      </div>
+      <div class="fnode c6" data-n="6" style="--x:63.75%;--y:220px">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1" opacity=".5"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1" opacity=".5"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1" fill="#fff" opacity=".85"/><rect x="5" y="14" width="1" height="1" fill="#fff" opacity=".85"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1" fill="#fff" opacity=".85"/><rect x="11" y="14" width="1" height="1" fill="#fff" opacity=".85"/><rect x="12" y="14" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n6">.</b><small data-i18n="flow.s6">.</small>
+      </div>
+      <a class="fnode c7" data-n="7" style="--x:76.5%;--y:0px" href="/quests">
+        <span class="fic px"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1" fill="#fff" opacity=".85"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1" opacity=".5"/><rect x="7" y="10" width="1" height="1" opacity=".5"/><rect x="8" y="10" width="1" height="1" opacity=".5"/><rect x="9" y="10" width="1" height="1" opacity=".5"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/></svg></span>
+        <b data-i18n="flow.n7">.</b><small data-i18n="flow.s7">.</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛИЖАЙШИЕ ============ -->
+<section class="home-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-typed data-i18n="idx.upcoming">Ближайшие события</h2>
+      </div>
+      <a class="seelink" href="/events" data-i18n="idx.all">Все события</a>
+    </div>
+    <!-- заготовки держат место под 6 карточек, пока события грузятся: секции ниже не съезжают -->
+    <div class="grid" id="upcoming">
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+      <div class="card ev skel" aria-hidden="true"><div class="thumb"></div><div class="card-body"><div class="cdate">&nbsp;</div><h3>&nbsp;</h3><div class="place">&nbsp;</div><div class="cstat">&nbsp;</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ НАВИГАЦИЯ ============ -->
+<section class="home-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow" data-i18n="idx.browse">навигация</span>
+        <h2 data-typed data-i18n="idx.bycat">Смотреть по категориям</h2>
+      </div>
+    </div>
+    <div class="home-stats">
+      <div><div class="n" id="statEvents" data-count>-</div><div class="l" data-i18n="idx.statEvents">события в базе</div></div>
+      <div><div class="n" id="statOpen" data-count>-</div><div class="l" data-i18n="home.statOpen">открыто сейчас</div></div>
+      <div><div class="n" id="statCities" data-count>-</div><div class="l" data-i18n="idx.statCities">городов</div></div>
+      <div><div class="n">0₸</div><div class="l" data-i18n="idx.statFree">размещение события</div></div>
+    </div>
+    <nav class="browse" id="typeBrowse"></nav>
+    <nav class="browse">
+      <a href="/events#f-theme"><div class="k" data-i18n="idx.themes">Темы</div><div class="v">AI · Fintech · Web3</div></a>
+      <a href="/events"><div class="k" data-i18n="idx.cities">Города</div><div class="v" id="cityCount">-</div></a>
+      <a href="/events?format=online"><div class="k" data-i18n="idx.online">Онлайн</div><div class="v" data-i18n="idx.onlineV">Без билета на самолёт</div></a>
+      <a href="/events?theme=Студентам"><div class="k" data-i18n="idx.students">Студентам</div><div class="v" data-i18n="idx.studentsV">Первый хакатон</div></a>
+      <a href="/about"><div class="k" data-i18n="idx.archive">Архив</div><div class="v" data-i18n="idx.archiveV">Что уже прошло</div></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ КАРТА ============ -->
+<section class="home-sec">
+  <div class="wrap home-map">
+    <div>
+      <span class="eyebrow" data-i18n="map.eyebrow">география</span>
+      <h2 data-typed data-i18n="map.title">События на карте</h2>
+      <p class="kzhint" data-i18n="map.hint">Голубые точки обозначают города, где сейчас открыты события. Нажмите на город, чтобы посмотреть.</p>
+      <ul class="home-cities" id="mapCities"></ul>
+      <a class="seelink" href="/events" data-i18n="idx.all">Все события</a>
+    </div>
+    <div class="kzmap">
+      <div class="kzsvgbox" id="kzSvg"></div>
+      <span class="kzcredit" data-i18n="home.mapCredit">Границы: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+      <div class="kzmarkers" id="kzMarkers"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TELEGRAM И ОРГАНИЗАТОРАМ ============ -->
+<section class="home-sec">
+  <div class="wrap">
+    <div class="home-duo">
+      <div class="home-card">
+        <span class="num">01</span>
+        <h3 data-i18n="home.botTitle">Дедлайны в Telegram</h3>
+        <p data-i18n="home.botLead">Через бота подтверждается номер для регистрации на хакатоны hackathon.kz. Анонсы выходят в канале в тот же день, когда организатор открывает регистрацию.</p>
+        <div class="acts">
+          <a class="btn" href="https://t.me/hackathon_kzbot" target="_blank" rel="noopener" data-i18n="home.openBot">Открыть бота</a>
+          <a class="btn ghost" href="https://t.me/hackathon_kz" target="_blank" rel="noopener" data-i18n="idx.openTg">Открыть @hackathon_kz</a>
+        </div>
+      </div>
+      <div class="home-card">
+        <span class="num">02</span>
+        <h3 data-i18n="idx.holding">Проводите хакатон?</h3>
+        <p data-i18n="idx.holdingLead">Разместим анонс бесплатно: он попадёт в каталог и в телеграм-канал. Нужны даты, город, тема и ссылка на регистрацию. Остальное соберём сами.</p>
+        <div class="acts">
+          <a class="btn" href="/submit" data-i18n="idx.send">Прислать событие</a>
+        </div>
+      </div>
+    </div>
+    <p class="home-note" id="partnerNote" data-i18n="home.partner">Хотите стать партнёром? Пишите на <a href="/cdn-cgi/l/email-protection#9bf3f2dbf3faf8f0faeff3f4f5b5f0e1"><span class="__cf_email__" data-cfemail="2840416840494b43495c404746064352">[email&#160;protected]</span></a></p>
+  </div>
+</section>
+
+<!-- ============ ПАРТНЁРЫ: показываем, только когда в partners.json кто-то есть ============ -->
+<section class="home-sec" id="partnersSec" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-typed data-i18n="pt.title">Партнёры проекта</h2>
+      </div>
+    </div>
+    <div class="partners" id="partners"></div>
+  </div>
+</section>
+
+<!-- ============ ЧАСТЫЕ ВОПРОСЫ ============ -->
+<section class="home-sec">
+  <div class="wrap home-faq">
+    <div>
+      <span class="eyebrow" data-i18n="home.faqEyebrow">вопросы</span>
+      <h2 data-typed data-i18n="home.faqTitle">Коротко о хакатонах</h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary data-i18n="home.faq1q">Что такое хакатон?</summary>
+        <p data-i18n="home.faq1a">
+          Хакатон: соревнование, где команды за один-три дня собирают работающий прототип
+          под конкретную задачу и защищают его перед жюри. В Казахстане хакатоны проводят
+          технопарки, банки, университеты и IT-компании, а призовой фонд обычно измеряется
+          сотнями тысяч тенге. Формат подходит и новичкам: на многих хакатонах есть отдельные
+          треки для тех, кто участвует впервые.
+        </p>
+      </details>
+      <details>
+        <summary data-i18n="home.faq2q">Где найти ближайший хакатон в Казахстане?</summary>
+        <p data-i18n="home.faq2a">
+          В <a href="/events">каталоге событий</a> собраны хакатоны Астаны, Алматы,
+          Шымкента и других городов, а также онлайн-хакатоны, в которых можно участвовать
+          откуда угодно. События отсортированы по дедлайну регистрации: то, на что заявку
+          подать вот-вот поздно, стоит первым.
+        </p>
+      </details>
+      <details>
+        <summary data-i18n="home.faq3q">Нужен ли опыт, чтобы участвовать?</summary>
+        <p data-i18n="home.faq3a">
+          Нет. На большинстве хакатонов есть отдельные треки для студентов и школьников,
+          а в команде полезны не только программисты: дизайнер, аналитик и тот, кто соберёт
+          презентацию, влияют на результат не меньше. Опыт коммерческой разработки
+          требуют редко и обычно только на корпоративных треках.
+        </p>
+      </details>
+      <details>
+        <summary data-i18n="home.faq4q">Как найти команду на хакатон?</summary>
+        <p data-i18n="home.faq4a">
+          На странице каждого события есть список участников, которые уже отметились.
+          У тех, кто ищет команду, стоит метка с ролью, и написать им можно прямо в Telegram.
+          Если собираете команду в проект надолго, посмотрите
+          <a href="/startups">раздел стартапов</a>.
+        </p>
+      </details>
+      <details>
+        <summary data-i18n="home.faq5q">Сколько стоит участие?</summary>
+        <p data-i18n="home.faq5a">
+          Участие чаще всего бесплатное, но организационный взнос иногда бывает. Точные
+          условия всегда указаны в карточке события. Иногда организаторы предлагают стажировку
+          или оффер прямо после защиты, поэтому загляните и в <a href="/internships">раздел стажировок</a>.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что такое хакатон?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Хакатон: соревнование, где команды за один-три дня собирают работающий прототип под конкретную задачу и защищают его перед жюри. В Казахстане хакатоны проводят технопарки, банки, университеты и IT-компании, а призовой фонд обычно измеряется сотнями тысяч тенге."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где найти ближайший хакатон в Казахстане?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В каталоге hackathon.kz собраны хакатоны Астаны, Алматы, Шымкента и других городов, а также онлайн-хакатоны. События отсортированы по дедлайну регистрации."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужен ли опыт, чтобы участвовать в хакатоне?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. На большинстве хакатонов есть треки для студентов и школьников, а в команде нужны не только программисты, но и дизайнер, аналитик и тот, кто соберёт презентацию."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как найти команду на хакатон?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На странице каждого события есть список участников; у тех, кто ищет команду, указана роль, и написать им можно в Telegram. Для проектов надолго есть раздел стартапов."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько стоит участие в хакатоне?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Участие чаще всего бесплатное, но организационный взнос иногда бывает. Условия указаны в карточке события."
+      }
+    }
+  ]
+}
+</script>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="foot-logo" href="/">hackathon<em>.kz</em></a>
+      <p class="foot-copy">© <span id="year">2026</span> hackathon.kz</p>
+    </div>
+    <nav class="foot-cols" aria-label="hackathon.kz">
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="ft.sections">Разделы</p>
+        <a href="/events" data-i18n="nav.events">События</a>
+        <a href="/internships" data-i18n="nav.internships">Стажировки</a>
+        <a href="/startups" data-i18n="nav.startups">Стартапы</a>
+        <a href="/people" data-i18n="nav.people">Участники</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="ft.project">Проект</p>
+        <a href="/about" data-i18n="nav.about">О проекте</a>
+        <a href="/organizers" data-i18n="nav.orgs">Организаторам</a>
+        <a href="/registration" data-i18n="nav.regGuide">Как зарегистрироваться</a>
+        <a href="/github" data-i18n="nav.guide">Гайд по GitHub</a>
+        <a href="https://t.me/hackathon_kz" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h" data-i18n="ft.docs">Документы</p>
+        <a href="/privacy" data-i18n="nav.privacy">Конфиденциальность</a>
+        <a href="/terms" data-i18n="nav.terms">Условия</a>
+        <a href="/cookies" data-i18n="nav.cookies">Cookie</a>
+      </div>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=144"></script>
+<script>
+/* строки, нужные только главной */
+const I18N_HOME = {
+  ru: {
+    'flow.replay':'Смотреть интро','intro.skip':'Пропустить интро','intro.cap':'Всё для хакатона в одном месте',
+    'flow.title':'Как это работает','flow.lead':'От поиска хакатона до проекта в портфолио: всё на одной платформе.','flow.n1':'Найдите событие','flow.s1':'Хакатоны, питчи и митапы Казахстана в одном каталоге','flow.n2':'Соберите команду','flow.s2':'Участники по городу, роли и стеку','flow.n3':'Зарегистрируйтесь','flow.s3':'Команда, трек и код приглашения','flow.n4':'Репозиторий команды','flow.s4':'GitHub выдаётся сам, как только начнётся этап','flow.n5':'Защита перед жюри','flow.s5':'Оценки по критериям и сетка защит','flow.n6':'Итоги','flow.s6':'Места и финалисты сразу после финала','flow.n7':'Портфолио и уровень','flow.s7':'Проекты, достижения и опыт в профиле',
+    'home.cta':'Смотреть события','home.bot':'Telegram-бот','home.statOpen':'открыто сейчас',
+    'home.botTitle':'Дедлайны в Telegram',
+    'home.botLead':'Через бота подтверждается номер для регистрации на хакатоны hackathon.kz. Анонсы выходят в канале в тот же день, когда организатор открывает регистрацию.',
+    'home.openBot':'Открыть бота',
+    'home.partner':'Хотите стать партнёром? Пишите на <a href="mailto:hi@hackathon.kz">hi@hackathon.kz</a>',
+  },
+  kk: {
+    'flow.replay':'Интроны көру','intro.skip':'Интроны өткізу','intro.cap':'Хакатонға керектің бәрі бір жерде',
+    'flow.title':'Бұл қалай жұмыс істейді','flow.lead':'Хакатон іздеуден портфолиодағы жобаға дейін: бәрі бір платформада.','flow.n1':'Іс-шараны табыңыз','flow.s1':'Қазақстанның хакатондары, питчтері мен митаптары бір каталогта','flow.n2':'Команда жинаңыз','flow.s2':'Қала, рөл және стек бойынша қатысушылар','flow.n3':'Тіркеліңіз','flow.s3':'Команда, бағыт және шақыру коды','flow.n4':'Команда репозиторийі','flow.s4':'Кезең басталғанда GitHub өзі беріледі','flow.n5':'Қазылар алдында қорғау','flow.s5':'Критерийлер бойынша бағалау және қорғау кестесі','flow.n6':'Қорытынды','flow.s6':'Орындар мен финалистер финалдан кейін бірден','flow.n7':'Портфолио және деңгей','flow.s7':'Жобалар, жетістіктер және тәжірибе профильде',
+    'home.cta':'Іс-шараларды қарау','home.bot':'Telegram-бот','home.statOpen':'қазір ашық',
+    'home.botTitle':'Дедлайндар Telegram-да',
+    'home.botLead':'hackathon.kz хакатондарына тіркелу үшін нөмір бот арқылы расталады. Хабарландырулар арнада ұйымдастырушы тіркеуді ашқан күні шығады.',
+    'home.openBot':'Ботты ашу',
+    'home.partner':'Серіктес болғыңыз келе ме? <a href="mailto:hi@hackathon.kz">hi@hackathon.kz</a> мекенжайына жазыңыз',
+  },
+  en: {
+    'flow.replay':'Watch the intro','intro.skip':'Skip intro','intro.cap':'Everything for a hackathon in one place',
+    'flow.title':'How it works','flow.lead':'From finding a hackathon to a project in your portfolio, all on one platform.','flow.n1':'Find an event','flow.s1':'Hackathons, pitches and meetups in Kazakhstan in one catalog','flow.n2':'Build a team','flow.s2':'People by city, role and stack','flow.n3':'Register','flow.s3':'Team, track and invite code','flow.n4':'Team repository','flow.s4':'GitHub access is granted when the stage starts','flow.n5':'Pitch to the jury','flow.s5':'Scores by criteria and a pitch schedule','flow.n6':'Results','flow.s6':'Places and finalists right after the final','flow.n7':'Portfolio and level','flow.s7':'Projects, achievements and XP in your profile',
+    'home.cta':'Browse events','home.bot':'Telegram bot','home.statOpen':'open now',
+    'home.botTitle':'Deadlines in Telegram',
+    'home.botLead':'The bot verifies your phone number to register for hackathons on hackathon.kz. The channel posts announcements the same day an organizer opens registration.',
+    'home.openBot':'Open the bot',
+    'home.partner':'Want to become a partner? Write to <a href="mailto:hi@hackathon.kz">hi@hackathon.kz</a>',
+  },
+};
+for (const l in I18N_HOME) Object.assign(I18N[l], I18N_HOME[l]);
+
+/* ---------- интро «Как это работает»: линии между узлами ----------
+   Узлы стоят по координатам (--x, --y), линии считаются по их реальным
+   прямоугольникам: от правого края одного к левому краю другого, плавной
+   кривой. Рисуются, когда блок показался; по ним бегут точки. На телефоне
+   узлы в столбик, линий нет (CSS). */
+/* схема шагов зигзагом: нечётные сверху, чётные снизу, каждый правее предыдущего.
+   Змейка ползёт от первого шага к седьмому и обратно, без конца, пока блок на экране.
+   На первом проходе шаги загораются, когда в них заползает голова */
+const FLOW_ORDER = [1, 2, 3, 4, 5, 6, 7];
+const SNAKE = { raf: 0, path: null, len: 0 };
+function flowCenters(map){
+  const box = map.getBoundingClientRect();
+  return FLOW_ORDER.map(n => {
+    const r = map.querySelector(`.fnode[data-n="${n}"]`).getBoundingClientRect();
+    return { n, x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, top: r.top - box.top, bottom: r.bottom - box.top };
+  });
+}
+/* трасса симметричная: под карточкой змейка идёт по центру, между рядами
+   спускается или поднимается волной ровно посередине перекрытия соседних карточек.
+   Форма волны считается от абсолютной высоты, поэтому все переходы одинаковые */
+function flowTrack(points){
+  const A = 12, pts = [];
+  const add = (x, y) => pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  add(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++){
+    const a = points[i - 1], b = points[i];
+    const mx = (a.x + b.x) / 2;
+    const up = a.y < b.y ? a : b, down = a.y < b.y ? b : a;
+    const g0 = up.bottom, g1 = down.top;   // просвет между рядами
+    add(mx, a.y);
+    const N = 40;
+    for (let k = 0; k <= N; k++){
+      const y = a.y + (b.y - a.y) * k / N;
+      const t = (y - g0) / (g1 - g0);
+      const w = t > 0 && t < 1 ? A * Math.sin(t * Math.PI * 2) : 0;
+      add(mx + w, y);
+    }
+    add(b.x, b.y);
+  }
+  return 'M' + pts.join(' L');
+}
+function drawFlow(){
+  const map = document.getElementById('flowMap');
+  if (!map) return;
+  const svg = map.querySelector('.flow-lines');
+  cancelAnimationFrame(SNAKE.raf);
+  if (getComputedStyle(svg).display === 'none'){ svg.innerHTML = ''; return; }
+  const box = map.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  svg.innerHTML = `<path class="fl" d="${flowTrack(flowCenters(map))}"/><g class="snake"></g>`;
+  SNAKE.path = svg.querySelector('.fl');
+  SNAKE.len = SNAKE.path.getTotalLength();
+  if (motionOff()){ map.querySelectorAll('.fnode').forEach(el => el.classList.add('on')); return; }
+  if (!map.classList.contains('seen')) return;
+  runSnake(map);
+}
+function runSnake(map){
+  const g = map.querySelector('.snake');
+  if (!g || !SNAKE.path) return;
+  const STEP = 13, BODY = 20, SPEED = 190;
+  const nodes = FLOW_ORDER.map(n => map.querySelector(`.fnode[data-n="${n}"]`));
+  if (!map.dataset.snakeDone) nodes.forEach(el => el.classList.remove('on'));
+  g.innerHTML = Array.from({ length: BODY }, (_, i) => `<rect class="sk${i % 4 === 3 ? ' dk' : ''}" width="11" height="11" rx="2"/>`).join('')
+    + '<g class="skhead"><rect width="16" height="16" rx="3"/><rect class="eye" width="3" height="3"/><rect class="eye" width="3" height="3"/><rect class="tongue" width="6" height="2"/></g>';
+  const parts = [...g.querySelectorAll('.sk')], head = g.querySelector('.skhead');
+  const eyes = head.querySelectorAll('.eye'), tongue = head.querySelector('.tongue');
+  const len = SNAKE.len;
+  // туда-обратно: путь 0→len→0; тело тянется за головой и на развороте складывается
+  const fold = s => { const m = ((s % (2 * len)) + 2 * len) % (2 * len); return m <= len ? m : 2 * len - m; };
+  const at = s => SNAKE.path.getPointAtLength(fold(s));
+  let dist = map.dataset.snakeDone ? len : 0, last = 0;
+  const frame = now => {
+    SNAKE.raf = requestAnimationFrame(frame);
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    const r = map.getBoundingClientRect();
+    if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+    dist += dt * SPEED;
+    const h = at(dist), a = at(dist + 2);
+    const dx = Math.sign(Math.round(a.x - h.x)), dy = Math.sign(Math.round(a.y - h.y));
+    head.setAttribute('transform', `translate(${h.x - 8},${h.y - 8})`);
+    const fx = dx || 0, fy = dy || (dx ? 0 : 1);
+    const ex = [8 + fx * 3 - fy * 4, 8 + fx * 3 + fy * 4], ey = [8 + fy * 3 - fx * 4, 8 + fy * 3 + fx * 4];
+    eyes.forEach((e, i) => { e.setAttribute('x', ex[i] - 1.5); e.setAttribute('y', ey[i] - 1.5); });
+    tongue.style.display = Math.floor(now / 260) % 3 === 0 ? '' : 'none';
+    tongue.setAttribute('x', fx > 0 ? 16 : fx < 0 ? -6 : 5);
+    tongue.setAttribute('y', fy > 0 ? 16 : fy < 0 ? -2 : 7);
+    tongue.setAttribute('width', fx ? 6 : 2); tongue.setAttribute('height', fx ? 2 : 6);
+    parts.forEach((rect, i) => {
+      const l = dist - (i + 1) * STEP;
+      rect.style.display = l < 0 ? 'none' : '';
+      if (l >= 0){ const p = at(l); rect.setAttribute('x', p.x - 5.5); rect.setAttribute('y', p.y - 5.5); }
+    });
+    if (!map.dataset.snakeDone){
+      nodes.forEach(el => {
+        if (el.classList.contains('on')) return;
+        const b = el.getBoundingClientRect(), x = h.x + r.left, y = h.y + r.top;
+        if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) el.classList.add('on');
+      });
+      if (dist >= len){ map.dataset.snakeDone = '1'; nodes.forEach(el => el.classList.add('on')); }
+    }
+  };
+  SNAKE.raf = requestAnimationFrame(frame);
+}
+document.querySelectorAll('.fic[data-brand]').forEach(el => { el.innerHTML = brandLogoSVG(el.dataset.brand); });
+document.addEventListener('DOMContentLoaded', () => {
+  const map = document.getElementById('flowMap');
+  if (!map) return;
+  drawFlow();
+  onSeen(map, () => { map.classList.add('seen'); drawFlow(); });
+  let timer = 0;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(drawFlow, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawFlow);
+});
+
+/* главный заголовок печатается по букве с курсором (typeHeading в common.js) */
+function revealHero(){
+  /* со следующего кадра: после перевода и раскраски заголовка */
+  /* заголовок скрыт: его показывает интро */
+}
+document.addEventListener('DOMContentLoaded', revealHero);
+addEventListener('langchange', revealHero);
+
+/* партнёры: блок появляется, только когда в data/partners.json есть записи;
+   до тех пор остаётся одна строка с адресом для связи */
+async function renderHomePartners(){
+  const list = await loadPartners();
+  const sec = document.getElementById('partnersSec');
+  if (!list || !list.length){ sec.hidden = true; return; }
+  document.getElementById('partners').innerHTML = list.map(partnerHTML).join('');
+  sec.hidden = false;
+}
+renderHomePartners();
+addEventListener('langchange', renderHomePartners);
+
+/* ближайшие 6 событий + статистика: с API — одна страница и сводка,
+   без API — всё из слепка, как раньше */
+let SOON = [];
+let FACETS = null;
+function renderIndex(){
+  if (!FACETS) return;
+  document.getElementById('upcoming').innerHTML =
+    SOON.length ? SOON.map(cardHTML).join('') : emptyHTML();
+  tickCountdowns();
+
+  /* категории по типу контента */
+  const counts = FACETS.upcoming_by_type;
+  document.getElementById('typeBrowse').innerHTML =
+    TYPES.filter(x => counts[x]).map(x => {
+      const m = TYPE_META[x];
+      return `<a href="/events?type=${encodeURIComponent(x)}">
+        <div class="k"><i style="color:${m.color};font-style:normal">${m.icon}</i> ${t('typeP.' + x)}</div>
+        <div class="v">${countLabel(counts[x])}</div></a>`;
+    }).join('');
+
+  const cities = FACETS.cities.length;
+  /* цифры досчитываются от нуля, когда блок показался */
+  countTo(document.getElementById('statEvents'), FACETS.total);
+  countTo(document.getElementById('statCities'), cities);
+  const open = FACETS.upcoming ?? Object.values(counts || {}).reduce((a, b) => a + b, 0);
+  countTo(document.getElementById('statOpen'), open);
+  document.getElementById('cityCount').textContent =
+    LANG === 'en' ? `${cities} cities`
+    : LANG === 'kk' ? `${cities} қала`
+    : `${cities} ${plural(cities,'город','города','городов')}`;
+}
+/* ============================================================
+   Пиксельная карта: города с открытыми событиями
+   ============================================================ */
+// та же равнопромежуточная проекция, в которой построен assets/img/map-kz-regions.svg:
+// [lon_min, lon_max] × [lat_min, lat_max] растянуты на 1000×770, а видимая рамка (viewBox) вырезает из них полосу по высоте
+const MAP_LON = [45.0, 88.0];
+const MAP_LAT = [34.0, 57.5];
+const MAP_VB = { y: 40, h: 600 };   /* должно совпадать с viewBox="0 40 1000 600" в SVG */
+const MAP_CITIES = {
+  'Алматы': [43.238, 76.889],  'Астана': [51.169, 71.449],
+  'Шымкент': [42.315, 69.587], 'Актобе': [50.284, 57.167],
+  'Караганда': [49.806, 73.085], 'Атырау': [47.094, 51.923],
+  'Актау': [43.641, 51.198],   'Павлодар': [52.287, 76.967],
+  'Усть-Каменогорск': [49.948, 82.628], 'Костанай': [53.214, 63.632],
+  'Тараз': [42.9, 71.378],     'Уральск': [51.227, 51.386],
+  'Семей': [50.411, 80.227],   'Кызылорда': [44.848, 65.482],
+  'Кокшетау': [53.283, 69.383], 'Петропавловск': [54.875, 69.163],
+  'Туркестан': [43.297, 68.269], 'Талдыкорган': [45.017, 78.383],
+  'Жезказган': [47.783, 67.767], 'Конаев': [43.884, 77.062],
+  'Лисаковск': [52.537, 62.493],
+  'Ташкент': [41.299, 69.24],  'Бишкек': [42.875, 74.57],
+  'Душанбе': [38.56, 68.787],  'Самарканд': [39.627, 66.975],
+};
+const MAP_MAX_MARKERS = 8;
+
+/* координаты в системе SVG (viewBox) */
+function mapXY(lat, lon){
+  return {
+    x: (lon - MAP_LON[0]) / (MAP_LON[1] - MAP_LON[0]) * 1000,
+    y: (MAP_LAT[1] - lat) / (MAP_LAT[1] - MAP_LAT[0]) * 770,
+  };
+}
+/* те же координаты в процентах видимой рамки, для точек поверх карты */
+function mapProject(lat, lon){
+  const p = mapXY(lat, lon);
+  return { x: p.x / 10, y: (p.y - MAP_VB.y) / MAP_VB.h * 100 };
+}
+
+/* SVG карты областей подгружается один раз и вставляется в DOM, чтобы области красить через CSS */
+const MAP_SVG_URL = 'assets/img/map-kz-regions.svg?v=1';
+let MAP_SVG = null;
+const mapSvgReady = fetch(MAP_SVG_URL)
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(txt => {
+    const box = document.getElementById('kzSvg');
+    if (!box) return;
+    box.innerHTML = txt;
+    MAP_SVG = box.querySelector('svg');
+    if (MAP_SVG) MAP_SVG.setAttribute('aria-hidden', 'true');
+    markKyrgyzstan();
+  })
+  .catch(() => { /* без подложки точки и подписи всё равно работают */ });
+
+/* Кыргызстан — намёк «скоро добавим»: соседняя страна под Бишкеком подсвечивается пунктиром с подписью */
+function markKyrgyzstan(){
+  if (!MAP_SVG) return;
+  const b = mapXY(...MAP_CITIES['Бишкек']);
+  const pt = MAP_SVG.createSVGPoint ? MAP_SVG.createSVGPoint() : null;
+  if (pt){ pt.x = b.x; pt.y = b.y; }
+  const kg = [...MAP_SVG.querySelectorAll('.nb')].find(path => {
+    try { if (pt && path.isPointInFill) return path.isPointInFill(pt); } catch (e) { /* старый браузер */ }
+    const r = path.getBBox();
+    return b.x >= r.x && b.x <= r.x + r.width && b.y >= r.y && b.y <= r.y + r.height;
+  });
+  if (!kg) return;
+  kg.classList.add('kg');
+  MAP_SVG.querySelectorAll('.kgsoon').forEach(n => n.remove());
+  const ns = 'http://www.w3.org/2000/svg';
+  const label = document.createElementNS(ns, 'text');
+  label.setAttribute('class', 'kgsoon');
+  const box = kg.getBBox();  /* подпись — в середине страны, ниже границы с Казахстаном */
+  label.setAttribute('x', String(box.x + box.width / 2));
+  label.setAttribute('y', String(box.y + box.height * 0.62));
+  label.setAttribute('text-anchor', 'middle');
+  label.textContent = t('map.kgSoon');
+  MAP_SVG.appendChild(label);
+}
+addEventListener('langchange', markKyrgyzstan);
+
+let MAP_TOP = [];
+const MAP_CITY_REGION = { astana: 'akmola', almaty: 'almaty-reg', shymkent: 'turkestan' };
+
+/* области, где есть ближайшие события, светятся чуть ярче */
+function highlightRegions(){
+  if (!MAP_SVG) return;
+  const regions = [...MAP_SVG.querySelectorAll('.rg')];
+  regions.forEach(r => r.classList.remove('on'));
+  for (const [city] of MAP_TOP) {
+    const p = mapXY(...MAP_CITIES[city]);
+    const pt = new DOMPoint(p.x, p.y);
+    for (const r of regions) {
+      let inside = false;
+      try { inside = r.isPointInFill(pt); } catch (e) { return; }
+      if (!inside) continue;
+      r.classList.add('on');
+      /* город республиканского значения: подсвечиваем и область вокруг него */
+      const parent = MAP_CITY_REGION[r.dataset.id];
+      if (parent) MAP_SVG.querySelector(`.rg[data-id="${parent}"]`)?.classList.add('on');
+    }
+  }
+}
+
+/* подписи: у каждой точки пробуем места сверху, снизу, справа, слева и берём первое,
+   которое не наезжает на уже поставленные подписи и чужие точки и не вылезает за рамку */
+function placeLabels(){
+  const host = document.getElementById('kzMarkers');
+  if (!host) return;
+  const W = host.clientWidth, H = host.clientHeight;
+  if (!W || !H) return;
+  const pad = parseFloat(getComputedStyle(host).top) || 0;
+  const minX = -pad + 4, minY = -pad + 4, maxX = W + pad - 4, maxY = H + pad - 4;
+  const dots = [...host.querySelectorAll('.kzdot')].map(d => ({
+    x: parseFloat(d.style.left) / 100 * W, y: parseFloat(d.style.top) / 100 * H,
+  }));
+  const R = 7, G = 9;
+  const dotBoxes = dots.map(d => ({ l: d.x - R, t: d.y - R, r: d.x + R, b: d.y + R }));
+  const hit = (a, b) => a.l < b.r + 3 && a.r + 3 > b.l && a.t < b.b + 3 && a.b + 3 > b.t;
+  const placed = [];
+  host.querySelectorAll('.kzlabel').forEach((el, i) => {
+    const d = dots[i]; if (!d) return;
+    el.style.left = '0px'; el.style.top = '0px';
+    el.classList.remove('off');
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const cands = [
+      [d.x - w / 2, d.y - G - h],          /* сверху */
+      [d.x - w / 2, d.y + G],              /* снизу */
+      [d.x + G + 2, d.y - h / 2],          /* справа */
+      [d.x - G - 2 - w, d.y - h / 2],      /* слева */
+      [d.x + G - 2, d.y - G - h + 4],      /* сверху справа */
+      [d.x - w - G + 2, d.y - G - h + 4],  /* сверху слева */
+      [d.x + G - 2, d.y + G - 4],          /* снизу справа */
+      [d.x - w - G + 2, d.y + G - 4],      /* снизу слева */
+    ];
+    let spot = null;
+    for (const [l0, t0] of cands) {
+      const box = { l: l0, t: t0, r: l0 + w, b: t0 + h };
+      if (box.l < minX || box.t < minY || box.r > maxX || box.b > maxY) continue;
+      if (placed.some(p => hit(box, p))) continue;
+      if (dotBoxes.some((db, j) => j !== i && hit(box, db))) continue;
+      spot = box; break;
+    }
+    if (!spot) { el.classList.add('off'); return; }   /* город остаётся в списке рядом с картой */
+    placed.push(spot);
+    el.style.left = spot.l.toFixed(1) + 'px';
+    el.style.top = spot.t.toFixed(1) + 'px';
+  });
+}
+
+function renderMap(){
+  const host = document.getElementById('kzMarkers');
+  if (!host || !FACETS) return;
+  try {
+    MAP_TOP = Object.entries(FACETS.upcoming_by_city)
+      .map(([city, n]) => [city.trim(), n])
+      .filter(([city]) => MAP_CITIES[city])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, MAP_MAX_MARKERS);
+    const top = MAP_TOP;
+
+    /* сначала все точки, потом подписи: порядок подписей = приоритет при раскладке */
+    const pts = top.map(([city]) => mapProject(...MAP_CITIES[city]));
+    host.innerHTML =
+      top.map(([city], i) => {
+        const href = `/events?city=${encodeURIComponent(city)}`;
+        return `<a class="kzdot" style="left:${pts[i].x.toFixed(2)}%;top:${pts[i].y.toFixed(2)}%" href="${href}" aria-label="${esc(city)}"></a>`;
+      }).join('') +
+      top.map(([city, n]) => {
+        const href = `/events?city=${encodeURIComponent(city)}`;
+        return `<a class="kzlabel" href="${href}" tabindex="-1"><b>${esc(city)}</b><small>${esc(countLabel(n))}</small></a>`;
+      }).join('');
+    placeLabels();
+    mapSvgReady.then(highlightRegions);
+    /* те же города списком рядом с картой: на телефоне метки мелкие */
+    const list = document.getElementById('mapCities');
+    if (list) list.innerHTML = top.map(([city, n]) =>
+      `<li><a href="/events?city=${encodeURIComponent(city)}">${esc(city)} <small>${n}</small></a></li>`
+    ).join('');
+  } catch (e) {
+    /* карта остаётся без маркеров, страница не ломается */
+    host.innerHTML = '';
+  }
+}
+if (window.ResizeObserver) {
+  const mk = document.getElementById('kzMarkers');
+  let lastW = 0;
+  if (mk) new ResizeObserver(() => {
+    if (mk.clientWidth !== lastW) { lastW = mk.clientWidth; placeLabels(); }
+  }).observe(mk);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLabels);
+
+(async function loadIndex(){
+  try {
+    const [facets, page] = await Promise.all([
+      fetchEventFacets(),
+      fetchEventsPage({ period: 'upcoming' }, 0, 6),
+    ]);
+    FACETS = facets;
+    SOON = page.items;
+  } catch (e) {
+    try {
+      const events = await loadEvents();
+      FACETS = facetsFrom(events);
+      /* ближайшие по календарю: что раньше начинается — то и выше */
+      SOON = events.filter(x => x.end >= today()).sort(calendarCompare).slice(0, 6);
+    } catch (err) {
+      document.getElementById('upcoming').innerHTML = errorHTML();
+      return;
+    }
+  }
+  renderIndex();
+  renderMap();
+  loadPromo();
+})();
+addEventListener('langchange', () => { renderIndex(); renderMap(); renderPromo(); });
+
+/* Баннер хакатона у нас: первый из ближайших с hosted, у которого открыта регистрация.
+   Цифры команд и участников живые, отсчёт до конца регистрации тикает каждую секунду. */
+let PROMO = [];
+async function loadPromo(){
+  const list = (SOON || []).filter(x => x.hosted && x.end >= today());
+  if (!list.length) return;
+  const got = await Promise.all(list.map(e => api('/api/hackathons/' + encodeURIComponent(e.slug))
+    .then(h => (h && h.registration_open ? { e, h } : null)).catch(() => null)));
+  PROMO = got.filter(Boolean);
+  renderPromo();
+}
+function promoLeft(iso){
+  const ms = new Date(iso) - Date.now();
+  if (!(ms > 0)) return null;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  const u = LANG === 'en' ? ['d','h','m'] : LANG === 'kk' ? ['к','сағ','м'] : ['д','ч','м'];
+  return (d ? `${d}${u[0]} ` : '') + `${h}${u[1]} ${m}${u[2]}`;
+}
+function promoCardHTML({ e, h }, tile){
+  const href = `/hackathon?slug=${encodeURIComponent(e.slug)}`;
+  const left = promoLeft(h.registration_closes_at);
+  const where = e.online ? t('common.online') : esc(e.city || '');
+  const img = e.image ? `<a class="promo-img" href="${href}"><img src="${esc(mediaUrl(e.image))}" alt="" loading="lazy" width="600" height="600"></a>` : '';
+  const cta = h.max_team === 1 ? t('promo.ctaSolo') : t('promo.cta');
+  return `
+    <div class="promo-card${e.image && !tile ? '' : ' noimg'}">
+      ${tile ? '' : img}
+      <div class="promo-body">
+        ${tile ? `<div class="promo-head">${img}<span class="promo-tag">${t('promo.tag')}</span></div>` : `<span class="promo-tag">${t('promo.tag')}</span>`}
+        <h2><a href="${href}" style="color:inherit;text-decoration:none">${esc(e.title)}</a></h2>
+        ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
+        <div class="promo-meta">
+          <span>${cardDates(e.start, e.end)}${where ? ` · ${where}` : ''}</span>
+        </div>
+        <div class="promo-meta">
+          ${left ? `<span><b data-promo-left="${esc(h.registration_closes_at)}">${left}</b>${t('promo.left')}</span>` : ''}
+          ${h.teams_count && h.max_team !== 1 ? `<span><b>${h.teams_count}</b>${t('promo.teams')}</span>` : ''}
+          ${h.participants_count && h.max_team === 1 ? `<span><b>${h.participants_count}</b>${t('promo.people')}</span>` : ''}
+        </div>
+        <div class="promo-acts">
+          <a class="btn" href="${href}#teams">${cta}</a>
+          <a class="btn ghost" href="${href}">${t('promo.more')}</a>
+        </div>
+      </div>
+    </div>`;
+}
+function renderPromo(){
+  if (!PROMO.length) return;
+  const n = PROMO.length;
+  const box = document.getElementById('promo');
+  box.innerHTML = n === 1 ? promoCardHTML(PROMO[0], false)
+    : `<div class="promo-grid ${n === 2 ? 'n2' : n === 3 ? 'n3' : 'many'}">${PROMO.map(p => promoCardHTML(p, true)).join('')}</div>`;
+  document.getElementById('promoSec').hidden = false;
+}
+setInterval(() => {
+  document.querySelectorAll('[data-promo-left]').forEach(el => { el.textContent = promoLeft(el.dataset.promoLeft) || '0'; });
+}, 30000);
+addEventListener('regchange', renderIndex);
+</script>
+<script src="assets/js/intro.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+timezone: "Asia/Almaty"
+user_agent: "almaty-events-bot/1.0 (+https://github.com/almaty-events-bot/almaty-events-bot)"
+
+lookahead_days: 90
+prune_after_days: 60
+max_events_per_run: 20
+fuzzy_dedup_threshold: 90
+zero_events_alert_streak: 6
+
+quiet_hours:
+  enabled: false
+  start: 23
+  end: 8
+
+http:
+  timeout_seconds: 15.0
+  min_delay_per_domain_seconds: 1.0
+  respect_robots_txt: true
+
+sources:
+  astanahub:
+    enabled: true
+    api_url: "https://astanahub.com/api/event/timeline/"
+    page_size: 50
+    max_pages: 3
+  raem:
+    enabled: true
+    url: "https://raem.kz/events"
+  hackathon_kz:
+    enabled: true
+    api_url: "https://hackathon.kz/api/events"
+    web_url: "https://hackathon.kz/"
+  luma:
+    enabled: true
+    api_url: "https://api.lu.ma/discover/get-paginated-events"
+    latitude: 43.238949
+    longitude: 76.889709
+    pagination_limit: 25
+
+hot_keywords:
+  - "хакатон"
+  - "hackathon"
+  - "питч"
+  - "pitch"
+  - "pizza pitch"
+  - "стартап"
+  - "startup"
+  - "ии"
+  - "ai"
+  - "митап"
+  - "meetup"
+  - "нетворкинг"
+  - "networking"
+  - "демо-день"
+  - "demo day"
+
+almaty_aliases:
+  - "алматы"
+  - "almaty"
+  - "алма-ата"
+  - "alma-ata"
