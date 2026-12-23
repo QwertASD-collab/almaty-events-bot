@@ -1,4 +1,69 @@
 {
   "version": 1,
-  "sent": {}
+  "sent": {
+    "010e312971ca502fd036474704d2613ebbd5352b": {
+      "title": "Финальный Pizza Pitch 2026 в Almaty Hub",
+      "start": "2026-12-24T00:00:00+05:00",
+      "source": "hackathon_kz",
+      "url": "https://www.instagram.com/almaty_hub/",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": [
+        "pitch",
+        "pizza pitch",
+        "startup",
+        "питч",
+        "стартап"
+      ]
+    },
+    "8867670fce7e622c21f01807f2ac22e982e7f51d": {
+      "title": "Pizza Pitch December 2026",
+      "start": "2026-12-24T14:00:00+05:00",
+      "source": "raem",
+      "url": "https://raem.kz/event/pizza-pitch-december-2026-data-registracziya/",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": [
+        "pitch",
+        "pizza pitch",
+        "питч"
+      ]
+    },
+    "23f8f7bcd67bbf8b4682333c096acabe4d5b6f6b": {
+      "title": "Год с ИИ-агентами: Итоги 2026",
+      "start": "2026-12-26T18:00:00+05:00",
+      "source": "luma",
+      "url": "https://lu.ma/njfzt4l3",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": [
+        "ai",
+        "ии"
+      ]
+    },
+    "ff65f1afd0b2e023d9fe652864174f66edb4c1e5": {
+      "title": "Girls Go First Hackathon",
+      "start": "2027-01-18T00:00:00+05:00",
+      "source": "hackathon_kz",
+      "url": "https://girlsgofirst.com/events/hackathon-2026/apply",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": [
+        "hackathon",
+        "хакатон"
+      ]
+    },
+    "a52167e71cba34754029692452b973c5c4d7171e": {
+      "title": "CINQUE CHALLENGE: междисциплинарный командный турнир",
+      "start": "2026-12-26T00:00:00+05:00",
+      "source": "hackathon_kz",
+      "url": "https://cinque-challenge.vercel.app/",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": []
+    },
+    "d5835b8ac461e51dd837eadcdd95f50087391515": {
+      "title": "ada4her Case Championship 2027",
+      "start": "2027-01-05T00:00:00+05:00",
+      "source": "hackathon_kz",
+      "url": "https://ada4her.vercel.app/championship",
+      "sent_at": "2026-12-23T21:32:57.368835+05:00",
+      "tags": []
+    }
+  }
 }
