@@ -1,9 +1,9 @@
 {
   "next_update_offset": 343172778,
   "zero_streaks": {
-    "astanahub": 1,
+    "astanahub": 0,
     "raem": 0,
     "hackathon_kz": 0,
-    "luma": 0
+    "luma": 1
   }
 }
