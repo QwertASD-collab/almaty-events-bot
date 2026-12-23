@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import logging
+import sys
 from datetime import datetime
 from typing import Any
 
@@ -33,8 +34,10 @@ logger = logging.getLogger("almaty-events-bot")
 
 HELP_TEXT = (
     "<b>Бот IT- и стартап-событий Алматы</b>\n\n"
-    "Команды (обрабатываются при каждом запуске по расписанию):\n"
+    "Новые события приходят автоматически 2 раза в день (10:00 и 17:00 Алматы).\n"
+    "Команды обрабатываются каждые ~10 минут:\n"
     "/start — регистрация и справка\n"
+    "/events — показать ближайшие актуальные события\n"
     "/subscribe [теги] — подписаться на всё или по тегам (напр. <code>/subscribe ai hackathon</code>)\n"
     "/unsubscribe — отписаться от рассылки\n"
     "/tags — показать мои теги и приоритет\n"
@@ -86,6 +89,25 @@ def process_commands(
         if cmd == "/start":
             subscribers.setdefault(chat_id, {"tags": [], "min_priority": "normal"})
             tg.send_message(chat_id, HELP_TEXT)
+
+        elif cmd == "/events":
+            items = list((sent_store.get("sent") or {}).values())
+            items.sort(key=lambda x: str(x.get("start") or ""))
+            today_iso = now.isoformat()[:10]
+            upcoming = [m for m in items if str(m.get("start") or "") >= today_iso]
+            if not upcoming:
+                tg.send_message(
+                    chat_id,
+                    "Пока нет сохранённых предстоящих событий. Ближайшая проверка — в 10:00 или 17:00 (Алматы).",
+                )
+            else:
+                lines = [f"📅 <b>Ближайшие события Алматы ({len(upcoming)}):</b>"]
+                for m in upcoming[:10]:
+                    t = html.escape(str(m.get("title") or ""))
+                    u = html.escape(str(m.get("url") or ""))
+                    d = str(m.get("start") or "")[:10]
+                    lines.append(f'• <code>{d}</code> — <a href="{u}">{t}</a>')
+                tg.send_message(chat_id, "\n".join(lines))
 
         elif cmd == "/subscribe":
             tags = [a.lower() for a in args]
@@ -305,6 +327,34 @@ def run(cfg: AppConfig | None = None) -> dict[str, int]:
             tg.close()
 
 
+def run_commands_only(cfg: AppConfig | None = None) -> int:
+    config = cfg or load_config()
+    now = datetime.now(config.timezone)
+    if not config.bot_token or config.dry_run:
+        return 0
+
+    sent_store = load_sent_events(config.sent_events_path)
+    state = load_state(config.state_path)
+    subscribers = load_subscribers(config.subscribers_path)
+
+    prev_offset = int(state.get("next_update_offset", 0))
+    tg = TelegramClient(config.bot_token, timeout=config.http.timeout_seconds)
+    try:
+        process_commands(tg, state, subscribers, sent_store, now)
+        if int(state.get("next_update_offset", 0)) != prev_offset:
+            save_state(config.state_path, state)
+            save_subscribers(config.subscribers_path, subscribers)
+            logger.info("Processed commands, new offset=%s", state["next_update_offset"])
+            return 1
+        return 0
+    finally:
+        tg.close()
+
+
 if __name__ == "__main__":
-    stats = run()
-    logger.info("Done: %s", stats)
+    if "--commands-only" in sys.argv:
+        changed = run_commands_only()
+        logger.info("Commands-only done (changed=%s)", changed)
+    else:
+        stats = run()
+        logger.info("Done: %s", stats)

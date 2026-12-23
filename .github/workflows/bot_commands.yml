@@ -1,0 +1,46 @@
+name: bot_commands
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # каждые 10 минут обрабатывает команды (/start, /events, /subscribe и т.д.)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-events
+  cancel-in-progress: false
+
+jobs:
+  commands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install lightweight deps
+        run: pip install httpx beautifulsoup4 python-dotenv pyyaml rapidfuzz tenacity python-dateutil tzdata
+
+      - name: Process bot commands
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          DRY_RUN: '0'
+        run: python main.py --commands-only
+
+      - name: Commit state
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state.json subscribers.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update commands state [skip ci]"
+            git push
+          fi
