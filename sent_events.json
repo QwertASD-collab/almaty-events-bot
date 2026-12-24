@@ -76,6 +76,22 @@
         "pizza pitch",
         "питч"
       ]
+    },
+    "56db1b07d70cd5f2a943c7fd3e36e9741e9ca512": {
+      "title": "Жаутыковская олимпиада IZhO 2027 в Алматы",
+      "start": "2027-01-10T10:00:00+05:00",
+      "source": "raem",
+      "url": "https://raem.kz/event/xxiii-international-zhautykov-olympiad-in-mathematics-physics-computer-science-izho-2027-data-registracziya/",
+      "sent_at": "2026-12-24T17:09:18.720866+05:00",
+      "tags": []
+    },
+    "1132220a29df74e6d9f3fc4455e08053203854be": {
+      "title": "Конференция DTESI 2027 по цифровым технологиям в МУИТ, Алматы",
+      "start": "2027-02-24T10:00:00+05:00",
+      "source": "raem",
+      "url": "https://raem.kz/event/11th-international-conference-on-digital-technologies-in-education-science-and-industry-2027-data-registracziya/",
+      "sent_at": "2026-12-24T17:09:18.720866+05:00",
+      "tags": []
     }
   }
 }
