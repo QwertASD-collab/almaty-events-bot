@@ -105,6 +105,17 @@
         "ии",
         "стартап"
       ]
+    },
+    "6a9550586e8111a1518d698f4eaa8b6cb1e1b460": {
+      "title": "Shoqan Hackathon 2027",
+      "start": "2027-01-08T00:00:00+05:00",
+      "source": "hackathon_kz",
+      "url": "https://shoqan-hackathon.vercel.app",
+      "sent_at": "2026-12-27T22:36:44.432939+05:00",
+      "tags": [
+        "hackathon",
+        "хакатон"
+      ]
     }
   }
 }
